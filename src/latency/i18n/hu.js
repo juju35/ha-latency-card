@@ -1,0 +1,22 @@
+export default {
+  "card_title": "Eszközkésleltetés",
+  "empty": "Nincs késleltetésérzékelő vagy eszköz",
+  "median": "medián",
+  "cmd_to_state": "parancs → áll.",
+  "devices_short": "eszk.",
+  "zoom_in": "Kártya kibontása",
+  "zoom_out": "Kártya összecsukása",
+  "ed_title": "Cím",
+  "ed_layout": "Elrendezés",
+  "ed_illustration": "Illusztráció megjelenítése",
+  "ed_illustration_theme": "Illusztráció téma",
+  "ed_warn_ms": "Figyelmeztetési küszöb (ms)",
+  "ed_alert_ms": "Riasztási küszöb (ms)",
+  "ed_zoom": "Alapértelmezésben kibontva",
+  "layout_ranking": "Rangsor",
+  "layout_timeline": "Idővonal",
+  "layout_protocols": "Protokollok",
+  "theme_auto": "Auto (HA téma)",
+  "theme_day": "Nappal",
+  "theme_night": "Éjszaka"
+};

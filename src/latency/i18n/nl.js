@@ -1,0 +1,22 @@
+export default {
+  "card_title": "Apparaatlatentie",
+  "empty": "Geen latiesensoren of apparaten",
+  "median": "mediaan",
+  "cmd_to_state": "cmd → status",
+  "devices_short": "app.",
+  "zoom_in": "Kaart uitvouwen",
+  "zoom_out": "Kaart samenvouwen",
+  "ed_title": "Titel",
+  "ed_layout": "Indeling",
+  "ed_illustration": "Illustratie tonen",
+  "ed_illustration_theme": "Illustratiethema",
+  "ed_warn_ms": "Waarschuwingsdrempel (ms)",
+  "ed_alert_ms": "Alarmdrempel (ms)",
+  "ed_zoom": "Standaard uitgevouwen",
+  "layout_ranking": "Ranglijst",
+  "layout_timeline": "Tijdlijn",
+  "layout_protocols": "Protocollen",
+  "theme_auto": "Auto (HA-thema)",
+  "theme_day": "Dag",
+  "theme_night": "Nacht"
+};

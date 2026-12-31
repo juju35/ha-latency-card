@@ -1,0 +1,22 @@
+export default {
+  "card_title": "Enhetslatens",
+  "empty": "Inga latenssensorer eller enheter",
+  "median": "median",
+  "cmd_to_state": "kom. → läge",
+  "devices_short": "enh.",
+  "zoom_in": "Expandera kort",
+  "zoom_out": "Minimera kort",
+  "ed_title": "Titel",
+  "ed_layout": "Layout",
+  "ed_illustration": "Visa illustration",
+  "ed_illustration_theme": "Illustrationstema",
+  "ed_warn_ms": "Varningsgräns (ms)",
+  "ed_alert_ms": "Larmgräns (ms)",
+  "ed_zoom": "Expanderad som standard",
+  "layout_ranking": "Rankning",
+  "layout_timeline": "Tidslinje",
+  "layout_protocols": "Protokoll",
+  "theme_auto": "Auto (HA-tema)",
+  "theme_day": "Dag",
+  "theme_night": "Natt"
+};

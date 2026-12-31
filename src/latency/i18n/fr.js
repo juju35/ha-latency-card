@@ -1,0 +1,22 @@
+export default {
+  "card_title": "Latence des appareils",
+  "empty": "Aucun capteur ou appareil de latence",
+  "median": "médiane",
+  "cmd_to_state": "cmd → état",
+  "devices_short": "app.",
+  "zoom_in": "Agrandir la carte",
+  "zoom_out": "Réduire la carte",
+  "ed_title": "Titre",
+  "ed_layout": "Disposition",
+  "ed_illustration": "Afficher l’illustration",
+  "ed_illustration_theme": "Thème de l’illustration",
+  "ed_warn_ms": "Seuil d’alerte (ms)",
+  "ed_alert_ms": "Seuil critique (ms)",
+  "ed_zoom": "Dépliée par défaut",
+  "layout_ranking": "Classement",
+  "layout_timeline": "Chronologie",
+  "layout_protocols": "Protocoles",
+  "theme_auto": "Auto (thème HA)",
+  "theme_day": "Jour",
+  "theme_night": "Nuit"
+};

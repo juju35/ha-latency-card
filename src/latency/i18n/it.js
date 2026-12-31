@@ -1,0 +1,22 @@
+export default {
+  "card_title": "Latenza dispositivi",
+  "empty": "Nessun sensore o dispositivo di latenza",
+  "median": "mediana",
+  "cmd_to_state": "cmd → stato",
+  "devices_short": "disp.",
+  "zoom_in": "Espandi scheda",
+  "zoom_out": "Comprimi scheda",
+  "ed_title": "Titolo",
+  "ed_layout": "Layout",
+  "ed_illustration": "Mostra illustrazione",
+  "ed_illustration_theme": "Tema illustrazione",
+  "ed_warn_ms": "Soglia avviso (ms)",
+  "ed_alert_ms": "Soglia allarme (ms)",
+  "ed_zoom": "Espansa per impostazione predefinita",
+  "layout_ranking": "Classifica",
+  "layout_timeline": "Cronologia",
+  "layout_protocols": "Protocolli",
+  "theme_auto": "Auto (tema HA)",
+  "theme_day": "Giorno",
+  "theme_night": "Notte"
+};

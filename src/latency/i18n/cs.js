@@ -1,0 +1,22 @@
+export default {
+  "card_title": "Zpoždění zařízení",
+  "empty": "Žádné senzory ani zařízení zpoždění",
+  "median": "medián",
+  "cmd_to_state": "přík. → stav",
+  "devices_short": "zař.",
+  "zoom_in": "Rozbalit kartu",
+  "zoom_out": "Sbalit kartu",
+  "ed_title": "Název",
+  "ed_layout": "Rozvržení",
+  "ed_illustration": "Zobrazit ilustraci",
+  "ed_illustration_theme": "Téma ilustrace",
+  "ed_warn_ms": "Práh varování (ms)",
+  "ed_alert_ms": "Práh alarmu (ms)",
+  "ed_zoom": "Výchozí rozbalení",
+  "layout_ranking": "Žebříček",
+  "layout_timeline": "Časová osa",
+  "layout_protocols": "Protokoly",
+  "theme_auto": "Auto (HA motiv)",
+  "theme_day": "Den",
+  "theme_night": "Noc"
+};

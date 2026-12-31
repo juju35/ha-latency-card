@@ -1,0 +1,22 @@
+export default {
+  "card_title": "Enhedsforsinkelse",
+  "empty": "Ingen latenssensorer eller enheder",
+  "median": "median",
+  "cmd_to_state": "kom. → tilstand",
+  "devices_short": "enh.",
+  "zoom_in": "Udvid kort",
+  "zoom_out": "Skjul kort",
+  "ed_title": "Titel",
+  "ed_layout": "Layout",
+  "ed_illustration": "Vis illustration",
+  "ed_illustration_theme": "Illustrationstema",
+  "ed_warn_ms": "Advarselstærskel (ms)",
+  "ed_alert_ms": "Alarmtærskel (ms)",
+  "ed_zoom": "Udvidet som standard",
+  "layout_ranking": "Rangliste",
+  "layout_timeline": "Tidslinje",
+  "layout_protocols": "Protokoller",
+  "theme_auto": "Auto (HA-tema)",
+  "theme_day": "Dag",
+  "theme_night": "Nat"
+};

@@ -1,0 +1,22 @@
+export default {
+  "card_title": "Задержка устройств",
+  "empty": "Нет датчиков или устройств задержки",
+  "median": "медиана",
+  "cmd_to_state": "ком. → сост.",
+  "devices_short": "устр.",
+  "zoom_in": "Развернуть карточку",
+  "zoom_out": "Свернуть карточку",
+  "ed_title": "Заголовок",
+  "ed_layout": "Макет",
+  "ed_illustration": "Показать иллюстрацию",
+  "ed_illustration_theme": "Тема иллюстрации",
+  "ed_warn_ms": "Порог предупреждения (мс)",
+  "ed_alert_ms": "Порог тревоги (мс)",
+  "ed_zoom": "Развёрнута по умолчанию",
+  "layout_ranking": "Рейтинг",
+  "layout_timeline": "Хронология",
+  "layout_protocols": "Протоколы",
+  "theme_auto": "Авто (тема HA)",
+  "theme_day": "День",
+  "theme_night": "Ночь"
+};
