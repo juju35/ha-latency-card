@@ -42,12 +42,32 @@ export class LatencyCard extends HTMLElement {
   setConfig(config) {
     this._config = normalizeConfig(config);
     this._content = null;
+    this._hassSig = null;
+    this._latIds = null;
     if (this._config.zoom === false) this.open = false;
     this._render();
   }
 
+  _latencySources(h) {
+    const cfg = this._config;
+    if (Array.isArray(cfg.devices) && cfg.devices.length) return cfg.devices.map((d) => d?.entity_id).filter(Boolean);
+    if (Array.isArray(cfg.entities) && cfg.entities.length) return cfg.entities;
+    const now = Date.now();
+    if (!this._latIds || this._latReg !== h?.entities || now - this._latAt >= 5000) {
+      this._latReg = h?.entities;
+      this._latAt = now;
+      this._latIds = Object.keys(h?.states || {}).filter((id) => /(latency|ping|response_time|rtt)/i.test(id));
+    }
+    return this._latIds;
+  }
+
   set hass(hass) {
     this._hass = hass;
+    if (!this._config) return;
+    const ids = this._latencySources(hass);
+    const sig = [hass?.language, Boolean(hass?.themes?.darkMode), ...ids.map((id) => hass?.states?.[id])];
+    if (this._hassSig && sig.length === this._hassSig.length && sig.every((v, i) => v === this._hassSig[i])) return;
+    this._hassSig = sig;
     this._render();
   }
 
