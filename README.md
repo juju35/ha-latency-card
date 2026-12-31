@@ -32,6 +32,10 @@ Track command-to-state latency across your Home Assistant devices and protocols.
 - **90 px illustrated day/night SVG header** with light/dark theme support
 - **22 languages** with English inline and 21 lazy-loaded translation bundles
 
+## Prerequisites
+
+- Home Assistant 2024.1.0 or newer and any latency/ping/RTT sensors (or manual device entries in YAML).
+
 <!-- ha-marketplace:exclude-start -->
 ## Installation
 
@@ -72,6 +76,10 @@ illustration_theme: auto # auto | day | night
 | Ranking | Timeline | Protocols | Mini |
 | --- | --- | --- | --- |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-latency-card/main/screenshots/ranking-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-latency-card/main/screenshots/ranking.png" alt="Device Latency ranking" width="200"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-latency-card/main/screenshots/timeline-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-latency-card/main/screenshots/timeline.png" alt="Device Latency timeline" width="200"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-latency-card/main/screenshots/protocols-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-latency-card/main/screenshots/protocols.png" alt="Device Latency protocols" width="200"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-latency-card/main/screenshots/mini-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-latency-card/main/screenshots/mini.png" alt="Device Latency mini" width="200"></picture> |
+
+## How it works
+
+The card discovers entities matching latency, ping, response time or RTT (skipping hidden/diagnostic ones), computes median/p95 percentiles and groups devices by protocol. Unchanged `hass` updates are skipped before redrawing, keeping the same `<ha-card>` element and scroll position.
 
 ## Development
 
