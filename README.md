@@ -124,6 +124,7 @@ devices:
 | `entities` | both | Auto | **YAML only.** The only sensors to show, when the ones found are not the right ones |
 | `devices` | both | Auto | **YAML only.** The devices, with their name and protocol (see below) |
 | `illustration` | both | `true` | The illustrated header; `false` for a classic header with a round icon |
+| `animations` | both | `true` | At each new median, the finger presses, the signal leaves the switch, the lamp lights up and the hand stops on the measure, once. `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | both | `auto` | `auto` (night with a dark theme, day with a light theme), `day` or `night` |
 | `zoom` | mini | `true` | Detail button at the top right: unfolds the full card and back (`false` removes it) |
 
@@ -137,6 +138,14 @@ devices:
 | `ms` | — | Delay written by hand, without a sensor |
 
 ## Screenshots
+
+### Animations
+
+At each new median, the signal goes from the switch to the lamp and the hand stops on the measure:
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-latency-card/main/screenshots/signal.gif" alt="at each new median, the signal goes from the switch to the lamp and the hand stops on the measure, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-latency-card/main/screenshots/signal-dark.gif" alt="at each new median, the signal goes from the switch to the lamp and the hand stops on the measure, dark" width="380"> |
 
 ### Device Latency
 

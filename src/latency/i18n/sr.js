@@ -8,6 +8,7 @@ export default {
   "zoom_out": "Назад на сажети приказ",
   "ed_title": "Наслов",
   "ed_layout": "Распоред",
+  "ed_animations": "Анимације",
   "ed_illustration": "Прикажи илустрацију",
   "ed_illustration_theme": "Тема илустрације",
   "ed_warn_ms": "Праг упозорења (ms)",

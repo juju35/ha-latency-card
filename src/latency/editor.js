@@ -3,6 +3,7 @@ import { words } from "./base.js";
 const EDITOR_DEFAULTS = {
   layout: "ranking",
   illustration: true,
+  animations: true,
   illustration_theme: "auto",
   warn_ms: 150,
   alert_ms: 400,
@@ -53,6 +54,7 @@ export class LatencyCardEditor extends HTMLElement {
       { name: "title", selector: { text: {} } },
       select("layout", ["ranking", "timeline", "protocols"], "layout_"),
       { name: "illustration", selector: { boolean: {} } },
+      { name: "animations", selector: { boolean: {} } },
       select("illustration_theme", ["auto", "day", "night"], "theme_"),
       { name: "warn_ms", selector: { number: { min: 50, max: 500, step: 10 } } },
       { name: "alert_ms", selector: { number: { min: 150, max: 2000, step: 50 } } },

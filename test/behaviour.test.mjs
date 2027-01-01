@@ -267,3 +267,32 @@ test("a change of the body leaves the scene alone", { skip }, async () => {
   assert.equal(kept, true);
   await page.close();
 });
+
+test("the signal travels once for a median: neither the theme nor the view opened again plays it again", { skip }, async () => {
+  const page = await open();
+  const out = await page.evaluate(async () => {
+    const el = document.createElement("latency-card");
+    el.setConfig({ entities: ["sensor.ping"] });
+    el.hass = window.makeHass({ "sensor.ping": { state: "240", attributes: { unit_of_measurement: "ms" } } });
+    document.getElementById("root").append(el);
+    await window.frames2();
+    const running = () => el.shadowRoot.getAnimations({ subtree: true });
+    const first = running().length;
+    for (const anim of running()) anim.finish();
+    await window.frames2();
+    const seen = [first];
+    el.hass = window.makeHass({ "sensor.ping": { state: "240", attributes: { unit_of_measurement: "ms" } } }, true);
+    await window.frames2();
+    seen.push(running().length);
+    const root = el.parentNode;
+    el.remove();
+    root.append(el);
+    await window.frames2();
+    seen.push(running().length);
+    return seen;
+  });
+  assert.ok(out[0] > 0);
+  assert.deepEqual(out.slice(1), [0, 0]);
+  assert.deepEqual(page.errors, []);
+  await page.close();
+});

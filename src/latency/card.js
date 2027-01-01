@@ -3,6 +3,8 @@ import { LT_ICONS, latencyScene, svgPath, zoomButton } from "./scene.js";
 import { LT_CSS } from "./styles.js";
 import { discoverDevices, findLatency, groupProtocols, latencyTone, normalizeConfig, percentile } from "./model.js";
 
+const REPLAY = 10_000;
+
 export class LatencyCard extends CardBase {
   static prefix = "lt";
   static css = LT_CSS;
@@ -87,6 +89,16 @@ export class LatencyCard extends CardBase {
       .join("")}</div>`;
   }
 
+  // Plays once what the class starts in the scene. The class goes at the end: left there, the animation would play again
+  // on a change of theme, or when the view is opened again.
+  _play(name) {
+    const scene = this.shadowRoot.querySelector(".scene");
+    if (!scene) return;
+    scene.classList.add(name);
+    const done = () => scene.classList.remove(name);
+    Promise.all(scene.getAnimations({ subtree: true }).map((anim) => anim.finished)).then(done, done);
+  }
+
   _render() {
     if (!this._config) return;
     const cfg = this._config;
@@ -121,5 +133,11 @@ export class LatencyCard extends CardBase {
     }
 
     this._fill(`${dark ? "dark" : ""} tone-${tone}`.trim(), { look, art, head, body });
+    // A new median, seen: the signal travels once, at most every 10 s when the sensors never rest.
+    const now = Date.now();
+    if (med == null || med === this._median || !this._visible || now - (this._playedAt ?? 0) < REPLAY) return;
+    this._median = med;
+    this._playedAt = now;
+    this._play("measuring");
   }
 }

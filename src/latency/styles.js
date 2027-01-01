@@ -103,4 +103,20 @@ button:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
   .banner .scene { display: none; }
   .grid { grid-template-columns: 1fr; }
 }
+
+/* What moves in the header. « animations: false » stops it too (card-picker.js). */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes press { 0%, 40%, 100% { transform: none; } 15%, 25% { transform: translateY(-2.4px); } }
+  @keyframes wave { from { opacity: 0; } }
+  @keyframes lamp-on { 0%, 75% { opacity: 0; } }
+  @keyframes measure { 0%, 20% { transform: rotate(var(--back)); } }
+  @keyframes shown { from { opacity: 0; } }
+  .measuring .finger { animation: press 1.6s ease-in-out; }
+  .measuring .wave { animation: wave .3s ease-in .3s backwards; }
+  .measuring .w1 { animation-delay: .55s; }
+  .measuring .w2 { animation-delay: .8s; }
+  .measuring .lamp { animation: lamp-on 1.6s linear; }
+  .measuring .hand { transform-origin: 388px 46px; animation: measure 1.6s linear; }
+  .measuring .sector { animation: shown .4s ease-in 1.6s backwards; }
+}
 `;

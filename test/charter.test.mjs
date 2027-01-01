@@ -57,3 +57,9 @@ test("the ground bar keeps one plain colour: the veil behind the title stops abo
   const veil = mod.LT_CSS.match(/\.banner \.scrim \{([^}]*)\}/)[1];
   assert.match(veil, /inset: 0 0 8px;/);
 });
+
+test("the signal only travels when there is a measure", () => {
+  const scene = (state) => latencyScene({ night: false, uid: "t1", ...state });
+  assert.match(scene({ ms: 250, level: "ok" }), /class="hand" style="--back:-90deg"/);
+  assert.ok(!/class="(hand|lamp|wave|finger)/.test(scene({ ms: null, level: "idle" })));
+});

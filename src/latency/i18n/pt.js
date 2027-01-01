@@ -8,6 +8,7 @@ export default {
   "zoom_out": "Voltar à vista compacta",
   "ed_title": "Título",
   "ed_layout": "Esquema",
+  "ed_animations": "Animações",
   "ed_illustration": "Mostrar ilustração",
   "ed_illustration_theme": "Tema da ilustração",
   "ed_warn_ms": "Limite de aviso (ms)",
