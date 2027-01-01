@@ -103,17 +103,16 @@ export class LatencyCard extends CardBase {
     const sub = med != null ? `${this._t("median")} ${med} ms · ${devices.length} ${this._t("devices_short")}` : this._t("empty");
     const pillTxt = med != null ? `${med} ms` : "—";
 
-    const header = `<header class="banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"} tone-${tone}">
-      ${cfg.illustration ? `${latencyScene({ layout: cfg.layout, night, uid: this._uid })}<div class="scrim"></div>` : ""}
-      <div class="head">
+    const look = `banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"} tone-${tone}`;
+    const art = cfg.illustration ? `${latencyScene({ layout: cfg.layout, night, uid: this._uid })}<div class="scrim"></div>` : "";
+    const head = `<div class="head">
         <div class="badge">${svgPath(LT_ICONS.timer)}</div>
         <div class="titles">
           <div class="trow"><span class="name">${esc(title)}</span><span class="pill"><span class="dot"></span>${esc(pillTxt)}</span></div>
           <div class="sub">${esc(sub)}</div>
         </div>
       </div>
-      ${this.mini && cfg.zoom ? zoomButton(this.open, (k) => this._t(k)) : ""}
-    </header>`;
+      ${this.mini && cfg.zoom ? zoomButton(this.open, (k) => this._t(k)) : ""}`;
 
     let body = "";
     if (!this.mini || this.open) {
@@ -121,6 +120,6 @@ export class LatencyCard extends CardBase {
       body = `<div class="body">${inner}</div>`;
     }
 
-    this._fill(`${dark ? "dark" : ""} tone-${tone}`.trim(), `${header}${body}`);
+    this._fill(`${dark ? "dark" : ""} tone-${tone}`.trim(), { look, art, head, body });
   }
 }
