@@ -1,0 +1,22 @@
+export default {
+  "card_title": "Latencia de dispositivos",
+  "empty": "Sin sensores ni dispositivos de latencia",
+  "median": "mediana",
+  "cmd_to_state": "cmd → estado",
+  "devices_short": "disp.",
+  "zoom_in": "Mostrar la tarjeta completa",
+  "zoom_out": "Volver a la vista compacta",
+  "ed_title": "Título",
+  "ed_layout": "Diseño",
+  "ed_illustration": "Mostrar ilustración",
+  "ed_illustration_theme": "Tema de ilustración",
+  "ed_warn_ms": "Umbral de aviso (ms)",
+  "ed_alert_ms": "Umbral de alerta (ms)",
+  "ed_zoom": "Botón de detalle",
+  "layout_ranking": "Clasificación",
+  "layout_timeline": "Cronología",
+  "layout_protocols": "Protocolos",
+  "theme_auto": "Auto (tema HA)",
+  "theme_day": "Día",
+  "theme_night": "Noche"
+};

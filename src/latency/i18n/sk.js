@@ -1,0 +1,22 @@
+export default {
+  "card_title": "Oneskorenie zariadení",
+  "empty": "Žiadne senzory ani zariadenia oneskorenia",
+  "median": "medián",
+  "cmd_to_state": "prík. → stav",
+  "devices_short": "zar.",
+  "zoom_in": "Zobraziť celú kartu",
+  "zoom_out": "Späť na kompaktné zobrazenie",
+  "ed_title": "Názov",
+  "ed_layout": "Rozloženie",
+  "ed_illustration": "Zobraziť ilustráciu",
+  "ed_illustration_theme": "Téma ilustrácie",
+  "ed_warn_ms": "Prah upozornenia (ms)",
+  "ed_alert_ms": "Prah alarmu (ms)",
+  "ed_zoom": "Tlačidlo podrobností",
+  "layout_ranking": "Poradie",
+  "layout_timeline": "Časová os",
+  "layout_protocols": "Protokoly",
+  "theme_auto": "Auto (HA téma)",
+  "theme_day": "Deň",
+  "theme_night": "Noc"
+};

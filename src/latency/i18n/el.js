@@ -1,0 +1,22 @@
+export default {
+  "card_title": "Καθυστέρηση συσκευών",
+  "empty": "Δεν βρέθηκαν αισθητήρες ή συσκευές",
+  "median": "διάμεσος",
+  "cmd_to_state": "εντολή → κατ.",
+  "devices_short": "συσκ.",
+  "zoom_in": "Εμφάνιση πλήρους κάρτας",
+  "zoom_out": "Επιστροφή στη συμπαγή προβολή",
+  "ed_title": "Τίτλος",
+  "ed_layout": "Διάταξη",
+  "ed_illustration": "Εμφάνιση εικονογράφησης",
+  "ed_illustration_theme": "Θέμα εικονογράφησης",
+  "ed_warn_ms": "Όριο προειδοποίησης (ms)",
+  "ed_alert_ms": "Όριο συναγερμού (ms)",
+  "ed_zoom": "Κουμπί λεπτομερειών",
+  "layout_ranking": "Κατάταξη",
+  "layout_timeline": "Χρονολόγιο",
+  "layout_protocols": "Πρωτόκολλα",
+  "theme_auto": "Αυτόματο (θέμα HA)",
+  "theme_day": "Ημέρα",
+  "theme_night": "Νύχτα"
+};

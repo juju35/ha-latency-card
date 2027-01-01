@@ -1,0 +1,22 @@
+export default {
+  "card_title": "Zakasnitev naprav",
+  "empty": "Ni senzorjev ali naprav zakasnitve",
+  "median": "mediana",
+  "cmd_to_state": "ukaz → stanje",
+  "devices_short": "napr.",
+  "zoom_in": "Prikaži celotno kartico",
+  "zoom_out": "Nazaj na kompaktni pogled",
+  "ed_title": "Naslov",
+  "ed_layout": "Postavitev",
+  "ed_illustration": "Prikaži ilustracijo",
+  "ed_illustration_theme": "Tema ilustracije",
+  "ed_warn_ms": "Prag opozorila (ms)",
+  "ed_alert_ms": "Prag alarma (ms)",
+  "ed_zoom": "Gumb za podrobnosti",
+  "layout_ranking": "Lestvica",
+  "layout_timeline": "Časovnica",
+  "layout_protocols": "Protokoli",
+  "theme_auto": "Samodejno (HA tema)",
+  "theme_day": "Dan",
+  "theme_night": "Noč"
+};

@@ -1,0 +1,22 @@
+export default {
+  "card_title": "Latență dispozitive",
+  "empty": "Niciun senzor sau dispozitiv de latență",
+  "median": "mediană",
+  "cmd_to_state": "cmd → stare",
+  "devices_short": "disp.",
+  "zoom_in": "Afișează cardul complet",
+  "zoom_out": "Înapoi la vizualizarea compactă",
+  "ed_title": "Titlu",
+  "ed_layout": "Aspect",
+  "ed_illustration": "Afișează ilustrația",
+  "ed_illustration_theme": "Tema ilustrației",
+  "ed_warn_ms": "Prag avertisment (ms)",
+  "ed_alert_ms": "Prag alertă (ms)",
+  "ed_zoom": "Buton de detalii",
+  "layout_ranking": "Clasament",
+  "layout_timeline": "Cronologie",
+  "layout_protocols": "Protocoale",
+  "theme_auto": "Auto (temă HA)",
+  "theme_day": "Zi",
+  "theme_night": "Noapte"
+};

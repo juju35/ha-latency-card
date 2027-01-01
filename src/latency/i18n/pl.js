@@ -1,0 +1,22 @@
+export default {
+  "card_title": "Opóźnienia urządzeń",
+  "empty": "Brak czujników lub urządzeń opóźnienia",
+  "median": "mediana",
+  "cmd_to_state": "kom. → stan",
+  "devices_short": "urz.",
+  "zoom_in": "Pokaż pełną kartę",
+  "zoom_out": "Wróć do widoku kompaktowego",
+  "ed_title": "Tytuł",
+  "ed_layout": "Układ",
+  "ed_illustration": "Pokaż ilustrację",
+  "ed_illustration_theme": "Motyw ilustracji",
+  "ed_warn_ms": "Próg ostrzeżenia (ms)",
+  "ed_alert_ms": "Próg alarmu (ms)",
+  "ed_zoom": "Przycisk szczegółów",
+  "layout_ranking": "Ranking",
+  "layout_timeline": "Oś czasu",
+  "layout_protocols": "Protokoły",
+  "theme_auto": "Auto (motyw HA)",
+  "theme_day": "Dzień",
+  "theme_night": "Noc"
+};

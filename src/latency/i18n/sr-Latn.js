@@ -1,0 +1,22 @@
+export default {
+  "card_title": "Kašnjenje uređaja",
+  "empty": "Nema senzora ili uređaja kašnjenja",
+  "median": "medijana",
+  "cmd_to_state": "kom. → stanje",
+  "devices_short": "ur.",
+  "zoom_in": "Prikaži celu karticu",
+  "zoom_out": "Nazad na sažeti prikaz",
+  "ed_title": "Naslov",
+  "ed_layout": "Raspored",
+  "ed_illustration": "Prikaži ilustraciju",
+  "ed_illustration_theme": "Tema ilustracije",
+  "ed_warn_ms": "Prag upozorenja (ms)",
+  "ed_alert_ms": "Prag alarma (ms)",
+  "ed_zoom": "Dugme za detalje",
+  "layout_ranking": "Rangiranje",
+  "layout_timeline": "Vremenska linija",
+  "layout_protocols": "Protokoli",
+  "theme_auto": "Auto (HA tema)",
+  "theme_day": "Dan",
+  "theme_night": "Noć"
+};

@@ -1,0 +1,22 @@
+export default {
+  "card_title": "Device Latency",
+  "empty": "No latency sensors or devices found",
+  "median": "median",
+  "cmd_to_state": "cmd → state",
+  "devices_short": "dev",
+  "zoom_in": "Show the full card",
+  "zoom_out": "Back to the compact view",
+  "ed_title": "Title",
+  "ed_layout": "Layout",
+  "ed_illustration": "Show illustration",
+  "ed_illustration_theme": "Illustration theme",
+  "ed_warn_ms": "Warning threshold (ms)",
+  "ed_alert_ms": "Alert threshold (ms)",
+  "ed_zoom": "Detail button",
+  "layout_ranking": "Ranking",
+  "layout_timeline": "Timeline",
+  "layout_protocols": "Protocols",
+  "theme_auto": "Auto (HA theme)",
+  "theme_day": "Day",
+  "theme_night": "Night"
+};

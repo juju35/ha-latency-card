@@ -1,0 +1,22 @@
+export default {
+  "card_title": "Затримка пристроїв",
+  "empty": "Немає датчиків або пристроїв затримки",
+  "median": "медіана",
+  "cmd_to_state": "ком. → стан",
+  "devices_short": "пристр.",
+  "zoom_in": "Показати повну картку",
+  "zoom_out": "Повернутися до компактного вигляду",
+  "ed_title": "Заголовок",
+  "ed_layout": "Макет",
+  "ed_illustration": "Показати ілюстрацію",
+  "ed_illustration_theme": "Тема ілюстрації",
+  "ed_warn_ms": "Поріг попередження (мс)",
+  "ed_alert_ms": "Поріг тривоги (мс)",
+  "ed_zoom": "Кнопка деталей",
+  "layout_ranking": "Рейтинг",
+  "layout_timeline": "Хронологія",
+  "layout_protocols": "Протоколи",
+  "theme_auto": "Авто (тема HA)",
+  "theme_day": "День",
+  "theme_night": "Ніч"
+};

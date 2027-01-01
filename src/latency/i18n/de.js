@@ -1,0 +1,22 @@
+export default {
+  "card_title": "Gerätelatenz",
+  "empty": "Keine Latenzsensoren oder Geräte",
+  "median": "Median",
+  "cmd_to_state": "Befehl → Status",
+  "devices_short": "Ger.",
+  "zoom_in": "Vollständige Karte anzeigen",
+  "zoom_out": "Zurück zur kompakten Ansicht",
+  "ed_title": "Titel",
+  "ed_layout": "Layout",
+  "ed_illustration": "Illustration anzeigen",
+  "ed_illustration_theme": "Illustrations-Thema",
+  "ed_warn_ms": "Warnschwelle (ms)",
+  "ed_alert_ms": "Alarmschwelle (ms)",
+  "ed_zoom": "Detail-Schaltfläche",
+  "layout_ranking": "Rangliste",
+  "layout_timeline": "Zeitverlauf",
+  "layout_protocols": "Protokolle",
+  "theme_auto": "Auto (HA-Theme)",
+  "theme_day": "Tag",
+  "theme_night": "Nacht"
+};

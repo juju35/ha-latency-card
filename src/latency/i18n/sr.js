@@ -1,0 +1,22 @@
+export default {
+  "card_title": "Кашњење уређаја",
+  "empty": "Нема сензора или уређаја кашњења",
+  "median": "медијана",
+  "cmd_to_state": "ком. → стање",
+  "devices_short": "ур.",
+  "zoom_in": "Прикажи целу картицу",
+  "zoom_out": "Назад на сажети приказ",
+  "ed_title": "Наслов",
+  "ed_layout": "Распоред",
+  "ed_illustration": "Прикажи илустрацију",
+  "ed_illustration_theme": "Тема илустрације",
+  "ed_warn_ms": "Праг упозорења (ms)",
+  "ed_alert_ms": "Праг аларма (ms)",
+  "ed_zoom": "Дугме за детаље",
+  "layout_ranking": "Рангирање",
+  "layout_timeline": "Временска линија",
+  "layout_protocols": "Протоколи",
+  "theme_auto": "Ауто (HA тема)",
+  "theme_day": "Дан",
+  "theme_night": "Ноћ"
+};

@@ -1,0 +1,22 @@
+export default {
+  "card_title": "Ierīču aizture",
+  "empty": "Nav aiztures sensoru vai ierīču",
+  "median": "mediāna",
+  "cmd_to_state": "kom. → stāv.",
+  "devices_short": "ier.",
+  "zoom_in": "Rādīt pilnu kartīti",
+  "zoom_out": "Atpakaļ uz kompakto skatu",
+  "ed_title": "Virsraksts",
+  "ed_layout": "Izkārtojums",
+  "ed_illustration": "Rādīt ilustrāciju",
+  "ed_illustration_theme": "Ilustrācijas tēma",
+  "ed_warn_ms": "Brīdinājuma slieksnis (ms)",
+  "ed_alert_ms": "Trauksmes slieksnis (ms)",
+  "ed_zoom": "Detalizācijas poga",
+  "layout_ranking": "Rangs",
+  "layout_timeline": "Laika skala",
+  "layout_protocols": "Protokoli",
+  "theme_auto": "Auto (HA tēma)",
+  "theme_day": "Diena",
+  "theme_night": "Nakts"
+};

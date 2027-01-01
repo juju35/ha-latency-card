@@ -1,0 +1,22 @@
+export default {
+  "card_title": "Латентност на устройства",
+  "empty": "Няма сензори или устройства за латентност",
+  "median": "медиана",
+  "cmd_to_state": "ком. → съст.",
+  "devices_short": "устр.",
+  "zoom_in": "Покажи пълната карта",
+  "zoom_out": "Назад към компактния изглед",
+  "ed_title": "Заглавие",
+  "ed_layout": "Оформление",
+  "ed_illustration": "Покажи илюстрация",
+  "ed_illustration_theme": "Тема на илюстрацията",
+  "ed_warn_ms": "Праг за предупреждение (ms)",
+  "ed_alert_ms": "Праг за аларма (ms)",
+  "ed_zoom": "Бутон за подробности",
+  "layout_ranking": "Класация",
+  "layout_timeline": "Хронология",
+  "layout_protocols": "Протоколи",
+  "theme_auto": "Авто (HA тема)",
+  "theme_day": "Ден",
+  "theme_night": "Нощ"
+};
