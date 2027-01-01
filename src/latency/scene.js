@@ -20,7 +20,7 @@ export function latencyScene({ layout, night, uid }) {
   const floor = night ? "#222f40" : "#b8cbe0";
 
   if (layout === "timeline") {
-    return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
       <rect width="520" height="82" fill="${wall}"/>
       <g transform="translate(330,22)">
         <line x1="0" y1="26" x2="150" y2="26" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 3"/>
@@ -32,7 +32,7 @@ export function latencyScene({ layout, night, uid }) {
   }
 
   if (layout === "protocols") {
-    return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
       <rect width="520" height="82" fill="${wall}"/>
       <g transform="translate(350,20)">
         <rect x="0" y="10" width="36" height="44" rx="4" fill="#2563eb"/>
@@ -44,7 +44,7 @@ export function latencyScene({ layout, night, uid }) {
     </svg>`;
   }
 
-  return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+  return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
     <defs>
       <pattern id="${id("gr")}" width="24" height="8" patternUnits="userSpaceOnUse">
         <rect width="24" height="8" fill="${floor}"/>
