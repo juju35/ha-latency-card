@@ -111,12 +111,12 @@ button:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
   @keyframes lamp-on { 0%, 75% { opacity: 0; } }
   @keyframes measure { 0%, 20% { transform: rotate(var(--back)); } }
   @keyframes shown { from { opacity: 0; } }
-  .scene .finger { animation: press 1.6s ease-in-out; }
-  .scene .wave { animation: wave .3s ease-in .3s backwards; }
-  .scene .w1 { animation-delay: .55s; }
-  .scene .w2 { animation-delay: .8s; }
-  .scene .lamp { animation: lamp-on 1.6s linear; }
-  .scene .hand { transform-origin: 388px 46px; animation: measure 1.6s linear; }
-  .scene .sector { animation: shown .4s ease-in 1.6s backwards; }
+  .measuring .finger { animation: press 1.6s ease-in-out; }
+  .measuring .wave { animation: wave .3s ease-in .3s backwards; }
+  .measuring .w1 { animation-delay: .55s; }
+  .measuring .w2 { animation-delay: .8s; }
+  .measuring .lamp { animation: lamp-on 1.6s linear; }
+  .measuring .hand { transform-origin: 388px 46px; animation: measure 1.6s linear; }
+  .measuring .sector { animation: shown .4s ease-in 1.6s backwards; }
 }
 `;
