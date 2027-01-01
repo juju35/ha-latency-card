@@ -35,17 +35,25 @@ test("charter: no filled buttons, 10 px tiles, 90 px banner, 40 px badge", () =>
   assert.ok(buttonTransparent && hoverTintOk && tileRadiusOk && bannerHeightOk && badgeSizeOk);
 });
 
-test("scenes render for all 3 layouts in day and night without round halos", () => {
-  for (const layout of ["ranking", "timeline", "protocols"]) {
-    for (const night of [false, true]) {
-      const svg = latencyScene({ layout, night, uid: "t1" });
-      assert.ok(svg.includes('viewBox="0 0 520 90"'));
-      assert.ok(!svg.includes("radialGradient"));
-    }
+test("the scene is drawn by day and by night, without round halos, and with ids of its own", () => {
+  for (const night of [false, true]) {
+    const state = { night, ms: 192, level: "amber" };
+    const svg = latencyScene({ ...state, uid: "t1" });
+    assert.ok(svg.includes('viewBox="0 0 520 90"') && svg.includes('id="t1sky"'));
+    assert.ok(!svg.includes("radialGradient"));
+    assert.ok(!/undefined|NaN|@/.test(svg));
+    assert.ok(!latencyScene({ ...state, uid: "t2" }).includes('"t1'));
   }
+});
+
+test("the scene follows what the card knows", () => {
+  const scene = (ms, level = "ok") => latencyScene({ night: false, uid: "t1", ms, level });
+  assert.ok(scene(192).includes(">250</text>") && scene(1800).includes(">2 s</text>") && scene(9000).includes(">30 s</text>"));
+  assert.ok(scene(192).length > scene(null).length, "without a measure, the lamp is off");
+  assert.ok(!/NaN|undefined/.test(scene(0) + scene(1000) + scene(4000) + scene(60000) + scene(90000)));
 });
 
 test("the ground bar keeps one plain colour: the veil behind the title stops above it", () => {
   const veil = mod.LT_CSS.match(/\.banner \.scrim \{([^}]*)\}/)[1];
-  assert.match(veil, /inset: 0 0 max\(8px, 1\.539cqw\)/);
+  assert.match(veil, /inset: 0 0 8px;/);
 });

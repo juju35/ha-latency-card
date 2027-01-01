@@ -104,7 +104,7 @@ export class LatencyCard extends CardBase {
     const pillTxt = med != null ? `${med} ms` : "—";
 
     const look = `banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"} tone-${tone}`;
-    const art = cfg.illustration ? `${latencyScene({ layout: cfg.layout, night, uid: this._uid })}<div class="scrim"></div>` : "";
+    const art = cfg.illustration ? `${latencyScene({ night, uid: this._uid, ms: med, level: tone })}<div class="scrim"></div>` : "";
     const head = `<div class="head">
         <div class="badge">${svgPath(LT_ICONS.timer)}</div>
         <div class="titles">

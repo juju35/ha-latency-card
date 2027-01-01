@@ -31,6 +31,7 @@ Track command-to-state latency across your Home Assistant devices and protocols.
 - Visual editor for both cards
 - Light and dark themes
 - 22 languages, those of Home Assistant; English is used for the others
+- **A header that follows the delay**: the median on a stopwatch, between the switch and the lamp, in the colour of the thresholds
 - No external dependency: the scenes and the icons are drawn in SVG
 
 ### Device Latency

@@ -8,3 +8,4 @@
 - **Sensors found by themselves**, in seconds, milliseconds or microseconds.
 - **Your own thresholds** for amber and red.
 - **Visual editor** for both cards, light and dark themes, 22 languages.
+- **A header that follows the delay**: the median on a stopwatch, between the switch and the lamp, in the colour of the thresholds.
