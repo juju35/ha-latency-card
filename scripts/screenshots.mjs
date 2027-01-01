@@ -2,12 +2,45 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright";
 
+// The example of the README, with the states of its entities.
 const MOCK_CFG = {
-  devices: [
-    { id: "d1", name: "Hall Sensor", protocol: "Zigbee", ms: 38 },
-    { id: "d2", name: "Desk Plug", protocol: "Matter", ms: 192 },
-    { id: "d3", name: "Garage Relay", protocol: "Wi-Fi", ms: 465 },
-  ],
+  "devices": [
+    {
+      "entity_id": "sensor.hall_sensor_latency",
+      "name": "Hall Sensor",
+      "protocol": "Zigbee"
+    },
+    {
+      "entity_id": "sensor.desk_plug_latency",
+      "name": "Desk Plug",
+      "protocol": "Matter"
+    },
+    {
+      "entity_id": "sensor.garage_relay_latency",
+      "name": "Garage Relay",
+      "protocol": "Wi-Fi"
+    }
+  ]
+};
+const MOCK_STATES = {
+  "sensor.hall_sensor_latency": {
+    "state": "38",
+    "attributes": {
+      "unit_of_measurement": "ms"
+    }
+  },
+  "sensor.desk_plug_latency": {
+    "state": "192",
+    "attributes": {
+      "unit_of_measurement": "ms"
+    }
+  },
+  "sensor.garage_relay_latency": {
+    "state": "0.465",
+    "attributes": {
+      "unit_of_measurement": "s"
+    }
+  }
 };
 
 mkdirSync("screenshots", { recursive: true });
@@ -32,6 +65,8 @@ try {
     });
   });
 
+  // The captures do not follow the calendar.
+  await page.clock.setFixedTime(new Date("2027-01-02T10:00:00"));
   await page.goto("https://latency.test/");
   await page.evaluate(() => {
     customElements.define(
@@ -56,14 +91,19 @@ try {
   for (const [name, tag, config] of shots) {
     for (const dark of [false, true]) {
       await page.evaluate(
-        async ({ tag, config, dark }) => {
+        async ({ tag, config, dark, states }) => {
           document.body.style.setProperty("--bg", dark ? "#11151b" : "#eef1f5");
           document.body.style.setProperty("--card-background-color", dark ? "#1c2128" : "#ffffff");
           document.body.style.setProperty("--primary-text-color", dark ? "#e6ebf2" : "#1c222b");
           document.body.style.setProperty("--secondary-text-color", dark ? "#9aa6b5" : "#5a6577");
           const el = document.createElement(tag);
           el.setConfig(config);
-          el.hass = { language: "en", states: {}, themes: { darkMode: dark } };
+          const hass = {
+            language: "en",
+            states,
+            themes: { darkMode: dark },
+          };
+          el.hass = hass;
           document.getElementById("root").replaceChildren(el);
           await new Promise((r) => setTimeout(r, 80));
           const freeze = (root) => {
@@ -75,7 +115,7 @@ try {
           };
           freeze(document);
         },
-        { tag, config, dark },
+        { tag, config, dark, states: MOCK_STATES },
       );
 
       const out = `screenshots/${name}${dark ? "-dark" : ""}.png`;
