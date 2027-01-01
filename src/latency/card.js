@@ -1,20 +1,12 @@
+import { CardBase, esc } from "./base.js";
 import { LT_ICONS, latencyScene, svgPath, zoomButton } from "./scene.js";
 import { LT_CSS } from "./styles.js";
-import { discoverDevices, groupProtocols, latencyTone, normalizeConfig, percentile } from "./model.js";
-import { STRINGS } from "./i18n/strings.js";
+import { discoverDevices, findLatency, groupProtocols, latencyTone, normalizeConfig, percentile } from "./model.js";
 
-export const ltWords = (h) => STRINGS[h?.language] || STRINGS[h?.language?.split("-")[0]] || STRINGS.en;
+export class LatencyCard extends CardBase {
+  static prefix = "lt";
+  static css = LT_CSS;
 
-const esc = (v) =>
-  String(v ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-
-let uidSeq = 0;
-
-export class LatencyCard extends HTMLElement {
   static getStubConfig() {
     return {
       layout: "ranking",
@@ -30,88 +22,22 @@ export class LatencyCard extends HTMLElement {
     return document.createElement("latency-card-editor");
   }
 
-  constructor() {
-    super();
-    this.attachShadow({ mode: "open" });
-    this._uid = `lt${++uidSeq}`;
-    this._content = null;
-    this._measured = {};
-    this.open = false;
+  _normalize(config) {
+    return normalizeConfig(config);
   }
 
-  setConfig(config) {
-    this._config = normalizeConfig(config);
-    this._content = null;
-    this._hassSig = null;
-    this._latIds = null;
-    if (this._config.zoom === false) this.open = false;
-    this._render();
-  }
-
-  _latencySources(h) {
+  _ids() {
     const cfg = this._config;
-    if (Array.isArray(cfg.devices) && cfg.devices.length) return cfg.devices.map((d) => d?.entity_id).filter(Boolean);
-    if (Array.isArray(cfg.entities) && cfg.entities.length) return cfg.entities;
-    const now = Date.now();
-    if (!this._latIds || this._latReg !== h?.entities || now - this._latAt >= 5000) {
-      this._latReg = h?.entities;
-      this._latAt = now;
-      this._latIds = Object.keys(h?.states || {}).filter((id) => /(latency|ping|response_time|rtt)/i.test(id));
-    }
-    return this._latIds;
+    if (cfg.devices.length) return cfg.devices.map((d) => d.entity_id).filter(Boolean);
+    return cfg.entities.length ? cfg.entities : this._discover(findLatency);
   }
 
-  set hass(hass) {
-    this._hass = hass;
-    if (!this._config) return;
-    const ids = this._latencySources(hass);
-    const sig = [hass?.language, Boolean(hass?.themes?.darkMode), ...ids.map((id) => hass?.states?.[id])];
-    if (this._hassSig && sig.length === this._hassSig.length && sig.every((v, i) => v === this._hassSig[i])) return;
-    this._hassSig = sig;
-    this._render();
-  }
-
-  get hass() {
-    return this._hass;
+  _watched() {
+    return this._ids();
   }
 
   getCardSize() {
     return this.mini && !this.open ? 2 : 5;
-  }
-
-  connectedCallback() {
-    this._render();
-  }
-
-  disconnectedCallback() {
-  }
-
-  _fill(className, html) {
-    const content = `${className}\n${html}`;
-    if (content === this._content) return false;
-    this._content = content;
-    let card = this.shadowRoot.querySelector("ha-card");
-    if (!card) {
-      this.shadowRoot.innerHTML = `<style>${LT_CSS}</style><ha-card class="${className}">${html}</ha-card>`;
-      card = this.shadowRoot.querySelector("ha-card");
-      card.addEventListener("click", (ev) => {
-        const zoom = ev.target.closest(".zoom");
-        if (zoom) {
-          ev.stopPropagation();
-          this.open = !this.open;
-          this._render();
-          if (ev.detail === 0) this.shadowRoot.querySelector(".zoom")?.focus({ preventScroll: true });
-        }
-      });
-      return true;
-    }
-    card.className = className;
-    card.innerHTML = html;
-    return true;
-  }
-
-  _t(key) {
-    return ltWords(this._hass)[key] ?? STRINGS.en[key] ?? key;
   }
 
   _rankingBody(devices, maxMs) {
@@ -149,12 +75,12 @@ export class LatencyCard extends HTMLElement {
   }
 
   _protocolsBody(devices) {
-    const groups = groupProtocols(devices);
+    const groups = groupProtocols(devices, this._config);
     if (!groups.length) return `<div class="empty">${esc(this._t("empty"))}</div>`;
     return `<div class="grid">${groups
       .map(
         (g) => `<div class="tile tone-${g.tone}">
-          <div class="kv"><strong>${esc(g.protocol)}</strong><span class="sbadge">${g.avg} ms</span></div>
+          <div class="kv"><strong>${esc(g.protocol || "—")}</strong><span class="sbadge">${g.avg} ms</span></div>
           <div class="kv" style="margin-top:3px"><span>${g.count} ${esc(this._t("devices_short"))}</span><span>max ${g.max} ms</span></div>
         </div>`,
       )
@@ -167,7 +93,7 @@ export class LatencyCard extends HTMLElement {
     const hass = this._hass || { language: "en", states: {}, themes: { darkMode: false } };
     const dark = Boolean(hass.themes?.darkMode);
     const night = cfg.illustration_theme === "auto" ? dark : cfg.illustration_theme === "night";
-    const devices = discoverDevices(hass, cfg, this._measured);
+    const devices = discoverDevices(hass, cfg, this._ids());
     const vals = devices.map((d) => d.ms).filter((v) => v != null);
     const maxMs = vals.length ? Math.max(...vals) : 500;
     const med = percentile(vals, 0.5);
