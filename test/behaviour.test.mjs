@@ -287,8 +287,9 @@ test("the signal travels once for a median: neither the theme nor the view opene
     el.setConfig({ entities: ["sensor.ping"] });
     el.hass = window.makeHass({ "sensor.ping": { state: "240", attributes: { unit_of_measurement: "ms" } } });
     document.getElementById("root").append(el);
-    await window.frames2();
     const running = () => el.shadowRoot.getAnimations({ subtree: true });
+    // It starts once the card is seen, a moment after it is on the page.
+    for (let i = 0; i < 120 && !running().length; i++) await window.frames2();
     const first = running().length;
     for (const anim of running()) anim.finish();
     await window.frames2();
