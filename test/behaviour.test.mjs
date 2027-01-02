@@ -60,7 +60,19 @@ test("other entities, and decimals nobody sees, write nothing", { skip }, async 
       el.setConfig(CONFIG);
       el.hass = makeHass(STATES);
       document.getElementById("root").append(el);
+      // Visibility starts the initial measuring animation asynchronously. Let it remove
+      // its class before counting mutations attributable to the updates below.
+      await new Promise((resolve) => {
+        const observer = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting) return;
+          observer.disconnect();
+          resolve();
+        });
+        observer.observe(el);
+      });
       await frames2();
+      const scene = el.shadowRoot.querySelector(".scene");
+      await Promise.allSettled(scene.getAnimations({ subtree: true }).map((animation) => animation.finished));
       let writes = 0;
       new MutationObserver((list) => {
         writes += list.length;
