@@ -40,3 +40,16 @@ test("a word that holds « ping » is not a delay, and seconds are converted", (
   assert.deepEqual(discoverDevices(hass, {}).map((d) => [d.id, d.ms]), [["sensor.router", 20]]);
   assert.equal(groupProtocols([{ protocol: "Z", ms: 500 }], { warn_ms: 1000, alert_ms: 2000 })[0].tone, "ok");
 });
+
+test("editing the configuration invalidates discovery immediately", () => {
+  const card = Object.create(mod.LatencyCard.prototype);
+  card._render = () => {};
+  const hass = { entities: {}, states: {} };
+  card.setConfig({});
+  card.hass = hass;
+  const before = card._watched();
+  card.setConfig({ title: "Updated" });
+  card.hass = hass;
+  assert.deepEqual(card._watched(), before);
+  assert.ok(card._foundAt > 0);
+});
