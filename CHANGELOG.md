@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 - 2027-01-02
+
+### Fixes
+- After a change in the editor, the card no longer stays empty for a few seconds
+- A chosen sensor that is not in a unit of time, or is negative, is no longer read as milliseconds
+
 ## 1.1.0 - 2027-01-01
 
 ### Features

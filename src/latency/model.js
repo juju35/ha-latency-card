@@ -31,7 +31,9 @@ const TO_MS = new Map([["ms", 1], ["s", 1000], ["µs", 0.001], ["μs", 0.001]]);
 // A measure in milliseconds, whatever the unit of the sensor.
 const readMs = (st) => {
   const v = num(st?.state);
-  return v == null ? null : v * (TO_MS.get(st.attributes?.unit_of_measurement) ?? 1);
+  const unit = st?.attributes?.unit_of_measurement;
+  if (v == null || v < 0 || (unit && !TO_MS.has(unit))) return null;
+  return v * (TO_MS.get(unit) ?? 1);
 };
 
 // The sensors that give a delay: by their name, in a unit of time or without one.
