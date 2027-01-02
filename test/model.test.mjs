@@ -53,3 +53,8 @@ test("editing the configuration invalidates discovery immediately", () => {
   assert.deepEqual(card._watched(), before);
   assert.ok(card._foundAt > 0);
 });
+
+test("explicit sensors with incompatible units are not millisecond readings", () => {
+  const hass = { states: { "sensor.a": { state: "25", attributes: { unit_of_measurement: "%" } } } };
+  assert.equal(discoverDevices(hass, { devices: [{ entity_id: "sensor.a" }] })[0].ms, null);
+});
